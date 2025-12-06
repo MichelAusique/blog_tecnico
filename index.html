@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog Técnico · Grafos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <h1>Blog Técnico de Grafos</h1>
+      <nav class="site-nav">
+        <a href="#post1">Introducción</a>
+        <a href="#post2">Representación</a>
+        <a href="#post3">Algoritmos</a>
+      </nav>
+    </header>
+
+    <!-- ========== MAIN LAYOUT (2 columnas) ========== -->
+    <main class="container">
+      <!-- ---------- COLUMNA PRINCIPAL ---------- -->
+      <div class="main-column">
+        <div class="post-search-box">
+          <span class="material-symbols-rounded post-search-icon">search</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar artículos..."
+          />
+        </div>
+
+        <button id="clearFilter" class="clear-btn">Mostrar todos</button>
+
+        <!-- POSTS -->
+        <section class="posts">
+          <!-- POST #1 -->
+          <article class="article-card" id="post1">
+            <div class="kicker">Grafos · Teoría</div>
+
+            <h1 class="post-title">
+              Introducción a los Grafos: Nodos, Aristas y Tipos
+            </h1>
+
+            <div class="post-meta">
+              <span
+                >Publicado: <time datetime="2025-11-23">23 Nov 2025</time></span
+              >
+              <span>· Autor: Brandon Díaz</span>
+              <span class="muted">· Lectura: 5 min</span>
+            </div>
+
+            <div class="post-content">
+              <h2>¿Qué es un grafo?</h2>
+              <p>
+                Un grafo es una estructura matemática usada para modelar
+                relaciones entre objetos. Está compuesto por:
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Vértices (o nodos):</strong> Representan entidades u
+                  objetos.
+                </li>
+                <li>
+                  <strong>Aristas (o edges):</strong> Representan la relación o
+                  conexión entre dos nodos.
+                </li>
+              </ul>
+
+              <p>
+                Los grafos son fundamentales en áreas como redes de
+                computadoras, análisis de rutas, algoritmos de búsqueda, teoría
+                de juegos, inteligencia artificial y minería de datos.
+              </p>
+
+              <h2>Terminología importante</h2>
+              <ul>
+                <li>
+                  <strong>Grado:</strong> Número de aristas conectadas a un
+                  nodo.
+                </li>
+                <li>
+                  <strong>Camino:</strong> Secuencia de nodos conectados sin
+                  saltos.
+                </li>
+                <li>
+                  <strong>Ciclo:</strong> Camino que empieza y termina en el
+                  mismo nodo.
+                </li>
+                <li>
+                  <strong>Conectividad:</strong> Indica si todos los nodos
+                  pueden alcanzarse entre sí.
+                </li>
+                <li>
+                  <strong>Componentes conexas:</strong> Subgrafos donde todos
+                  los nodos están conectados.
+                </li>
+              </ul>
+
+              <h2>Tipos de grafos</h2>
+              <p>
+                Existen múltiples tipos según las propiedades de sus aristas o
+                nodos:
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Grafos dirigidos (digraphs):</strong> Las aristas
+                  tienen dirección.
+                </li>
+                <li>
+                  <strong>Grafos no dirigidos:</strong> Las conexiones son
+                  bidireccionales.
+                </li>
+                <li>
+                  <strong>Grafos ponderados:</strong> Cada arista posee un valor
+                  numérico (peso).
+                </li>
+                <li>
+                  <strong>Grafos completos:</strong> Cada nodo está conectado
+                  con todos los demás.
+                </li>
+                <li>
+                  <strong>Grafos bipartitos:</strong> Sus nodos pueden dividirse
+                  en dos grupos sin conexiones dentro del mismo grupo.
+                </li>
+                <li>
+                  <strong>Grafos cíclicos y acíclicos (DAGs):</strong>
+                  Dependiendo de si contienen ciclos.
+                </li>
+              </ul>
+
+              <h2>¿Por qué son importantes los grafos?</h2>
+              <p>
+                Las soluciones a muchos problemas del mundo real se expresan más
+                fácilmente usando grafos. Ejemplos:
+              </p>
+
+              <ul>
+                <li>Rutas más cortas en mapas (GPS).</li>
+                <li>Recomendaciones en redes sociales.</li>
+                <li>Análisis de dependencias de paquetes en sistemas.</li>
+                <li>Modelado del flujo de datos o procesos.</li>
+                <li>Modelos de circuitos electrónicos y señales.</li>
+              </ul>
+
+              <h2>Ejemplo visual sencillo</h2>
+              <p>Un grafo no dirigido con cuatro nodos y varias conexiones:</p>
+              <svg
+                width="260"
+                height="200"
+                style="background: #cbdfebf5; border-radius: 8px"
+              >
+                <line
+                  x1="50"
+                  y1="50"
+                  x2="150"
+                  y2="50"
+                  stroke="#468BB9"
+                  stroke-width="2"
+                />
+                <line
+                  x1="150"
+                  y1="50"
+                  x2="200"
+                  y2="120"
+                  stroke="#468BB9"
+                  stroke-width="2"
+                />
+                <line
+                  x1="50"
+                  y1="50"
+                  x2="80"
+                  y2="150"
+                  stroke="#468BB9"
+                  stroke-width="2"
+                />
+                <line
+                  x1="80"
+                  y1="150"
+                  x2="200"
+                  y2="120"
+                  stroke="#468BB9"
+                  stroke-width="2"
+                />
+                <line
+                  x1="150"
+                  y1="50"
+                  x2="80"
+                  y2="150"
+                  stroke="#468BB9"
+                  stroke-width="2"
+                />
+
+                <circle cx="50" cy="50" r="20" fill="#468BB9"></circle>
+                <text x="45" y="55" fill="white">A</text>
+
+                <circle cx="150" cy="50" r="20" fill="#468BB9"></circle>
+                <text x="145" y="55" fill="white">B</text>
+
+                <circle cx="200" cy="120" r="20" fill="#468BB9"></circle>
+                <text x="195" y="125" fill="white">C</text>
+
+                <circle cx="80" cy="150" r="20" fill="#468BB9"></circle>
+                <text x="75" y="155" fill="white">D</text>
+              </svg>
+            </div>
+
+            <div class="tags">
+              <span class="tag" data-tag="Grafos">Grafos</span>
+              <span class="tag" data-tag="Teoría">Teoría</span>
+              <span class="tag" data-tag="Estructuras de Datos"
+                >Estructuras de Datos</span
+              >
+            </div>
+          </article>
+
+          <!-- POST #2 -->
+          <article class="article-card" id="post2">
+            <div class="kicker">Grafos · Representación</div>
+            <h1 class="post-title">Representación de Grafos</h1>
+
+            <div class="post-meta">
+              <span
+                >Publicado: <time datetime="2025-11-24">24 Nov 2025</time></span
+              >
+              <span>· Autor: Brandon Díaz</span>
+              <span class="muted">· Lectura: 6 min</span>
+            </div>
+
+            <div class="post-content">
+              <h2>¿Por qué importa la representación?</h2>
+              <p>
+                La representación interna de un grafo determina qué tan
+                eficientes serán las operaciones: buscar nodos, agregar aristas,
+                obtener vecinos, o ejecutar algoritmos como BFS, DFS o Dijkstra.
+              </p>
+
+              <h2>1. Lista de Adyacencia</h2>
+              <p>
+                Es una estructura donde cada nodo almacena un listado de nodos
+                vecinos. Es ideal para:
+              </p>
+              <ul>
+                <li>Grafos dispersos (pocas conexiones).</li>
+                <li>Recorridos eficientes.</li>
+                <li>Memoria más reducida.</li>
+              </ul>
+
+              <pre>
+A → [B, D]
+B → [A, C]
+C → [B, D]
+D → [A, C]
+  </pre
+              >
+
+              <p>
+                <strong>Ventajas:</strong> Bajo uso de memoria, eficiente para
+                iterar vecinos. <strong>Desventajas:</strong> Determinar si dos
+                nodos están conectados puede requerir búsqueda O(n).
+              </p>
+
+              <h2>2. Matriz de Adyacencia</h2>
+              <p>Es una matriz NxN donde la posición (i, j) vale:</p>
+
+              <ul>
+                <li>1 si existe una arista entre los nodos.</li>
+                <li>0 si no existe.</li>
+              </ul>
+
+              <pre>
+     A B C D
+A [ 0 1 0 1 ]
+B [ 1 0 1 0 ]
+C [ 0 1 0 1 ]
+D [ 1 0 1 0 ]
+  </pre
+              >
+
+              <p>
+                <strong>Ventajas:</strong> Verificar si existe conexión es O(1).
+                <strong>Desventajas:</strong> Muy costosa en memoria si el grafo
+                tiene pocos enlaces.
+              </p>
+
+              <h2>3. Lista de aristas (Edge List)</h2>
+              <p>Representa el grafo como una lista simple de pares (u, v).</p>
+
+              <pre>
+[ (A, B), (A, D), (B, C), (C, D) ]
+  </pre
+              >
+
+              <p>Muy útil cuando:</p>
+              <ul>
+                <li>Trabajamos con grafos muy grandes.</li>
+                <li>
+                  Procesamos algoritmos dependientes en aristas (e.g., Kruskal).
+                </li>
+              </ul>
+
+              <h2>Comparación rápida</h2>
+              <table>
+                <tr>
+                  <th>Representación</th>
+                  <th>Consultar vecinos</th>
+                  <th>Verificar conexión</th>
+                  <th>Memoria</th>
+                </tr>
+                <tr>
+                  <td>Lista de adyacencia</td>
+                  <td>Excelente</td>
+                  <td>Media</td>
+                  <td>Baja</td>
+                </tr>
+                <tr>
+                  <td>Matriz de adyacencia</td>
+                  <td>Buena</td>
+                  <td>Excelente</td>
+                  <td>Alta</td>
+                </tr>
+                <tr>
+                  <td>Lista de aristas</td>
+                  <td>Baja</td>
+                  <td>Baja</td>
+                  <td>Muy baja</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Representación</span>
+              <span class="tag">Listas</span>
+              <span class="tag">Matrices</span>
+            </div>
+          </article>
+
+          <!-- POST #3 -->
+          <article class="article-card" id="post3">
+            <div class="kicker">Grafos · Algoritmos</div>
+
+            <h1 class="post-title">Algoritmos Fundamentales: BFS y DFS</h1>
+
+            <div class="post-meta">
+              <span
+                >Publicado: <time datetime="2025-11-25">25 Nov 2025</time></span
+              >
+              <span>· Autor: Brandon Díaz</span>
+              <span class="muted">· Lectura: 7 min</span>
+            </div>
+
+            <div class="post-content">
+              <h2>¿Por qué estudiar algoritmos de recorrido?</h2>
+              <p>
+                Los recorridos básicos de grafos permiten explorar, analizar y
+                comprender la estructura interna. Son la base de algoritmos más
+                avanzados como Dijkstra, A*, topological sort, detección de
+                ciclos, análisis de conectividad y más.
+              </p>
+
+              <h2>Búsqueda en Amplitud (BFS)</h2>
+              <p>
+                BFS recorre el grafo por niveles —primero todos los vecinos
+                cercanos, luego los siguientes. Se implementa utilizando una
+                <strong>cola (queue)</strong>.
+              </p>
+
+              <h3>Características principales</h3>
+              <ul>
+                <li>Encuentra caminos mínimos en grafos no ponderados.</li>
+                <li>Detecta si el grafo es bipartito.</li>
+                <li>Útil en problemas de niveles o distancias.</li>
+              </ul>
+
+              <pre>
+function BFS(start) {
+  let queue = [start];
+  let visited = new Set([start]);
+
+  while (queue.length > 0) {
+    let node = queue.shift();
+    console.log("Visitando:", node);
+
+    for (let vecino of grafo[node]) {
+      if (!visited.has(vecino)) {
+        visited.add(vecino);
+        queue.push(vecino);
+      }
+    }
+  }
+}
+  </pre
+              >
+
+              <h2>Búsqueda en Profundidad (DFS)</h2>
+              <p>
+                DFS profundiza lo máximo posible antes de retroceder. Puede
+                implementarse recursivamente o mediante una
+                <strong>pila (stack)</strong>.
+              </p>
+
+              <h3>Aplicaciones de DFS</h3>
+              <ul>
+                <li>Detección de ciclos.</li>
+                <li>Ordenamiento topológico.</li>
+                <li>Exploración completa del grafo.</li>
+                <li>Búsqueda de componentes conectadas.</li>
+              </ul>
+
+              <pre>
+function DFS(node, visited = new Set()) {
+  visited.add(node);
+  console.log("Visitando:", node);
+
+  for (let vecino of grafo[node]) {
+    if (!visited.has(vecino)) {
+      DFS(vecino, visited);
+    }
+  }
+}
+  </pre
+              >
+
+              <h2>BFS vs DFS: ¿cuál usar?</h2>
+              <ul>
+                <li>
+                  <strong>BFS</strong> = ideal para encontrar caminos mínimos.
+                </li>
+                <li>
+                  <strong>DFS</strong> = útil para tareas de exploración
+                  profunda.
+                </li>
+                <li>Ambos son base de algoritmos avanzados de grafos.</li>
+              </ul>
+            </div>
+
+            <div class="tags">
+              <span class="tag">BFS</span>
+              <span class="tag">DFS</span>
+              <span class="tag">Algoritmos</span>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- ---------- SIDEBAR (COLUMNA DERECHA) ---------- -->
+      <aside class="sidebar">
+        <!-- BUSCADOR DE RECURSOS -->
+        <h3>Buscar recursos</h3>
+        <div class="resource-search-box">
+          <span class="material-symbols-rounded search-icon">search</span>
+          <input
+            type="text"
+            id="resourceSearch"
+            placeholder="Buscar recursos..."
+          />
+        </div>
+
+        <!-- RECURSOS -->
+        <h3>Recursos útiles</h3>
+
+        <h4 class="resource-category">Herramientas Visuales</h4>
+
+        <div class="resource-card">
+          <div class="icon">🟦</div>
+          <div>
+            <a href="https://visualgo.net" target="_blank">VisualGo</a>
+            <p>Animaciones interactivas para estructuras de datos.</p>
+          </div>
+        </div>
+
+        <div class="resource-card">
+          <div class="icon">🟩</div>
+          <div>
+            <a href="https://graphonline.ru/graphs_examples" target="_blank"
+              >GraphOnline</a
+            >
+            <p>Editor para dibujar y analizar grafos.</p>
+          </div>
+        </div>
+
+        <h4 class="resource-category">Lecturas recomendadas</h4>
+
+        <div class="resource-card">
+          <span class="material-symbols-rounded icon">menu_book</span>
+          <div>
+            <a href="https://cp-algorithms.com/graph/" target="_blank"
+              >CP-Algorithms</a
+            >
+            <p>Explicaciones profundas de algoritmos de grafos.</p>
+          </div>
+        </div>
+
+        <div class="resource-card">
+          <span class="material-symbols-rounded icon">library_books</span>
+          <div>
+            <a
+              href="https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/"
+              target="_blank"
+            >
+              GeeksForGeeks – Grafos
+            </a>
+            <p>Tutoriales completos sobre teoría y problemas.</p>
+          </div>
+        </div>
+
+        <h4 class="resource-category">Cursos y Videos</h4>
+
+        <div class="resource-card">
+          <span class="material-symbols-rounded icon">play_circle</span>
+          <div>
+            <a
+              href="https://www.youtube.com/results?search_query=graph+theory"
+              target="_blank"
+            >
+              YouTube – Teoría de Grafos
+            </a>
+            <p>Videos y explicaciones animadas sobre teoría de grafos.</p>
+          </div>
+        </div>
+
+        <h3>Posts recomendados</h3>
+        <ul class="recommended">
+          <li><a href="#post1">Introducción a los Grafos</a></li>
+          <li><a href="#post2">Representación de Grafos</a></li>
+          <li><a href="#post3">BFS y DFS</a></li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2025 · Blog Técnico de Grafos</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
